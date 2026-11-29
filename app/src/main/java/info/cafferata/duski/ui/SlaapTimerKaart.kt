@@ -7,6 +7,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -28,7 +31,7 @@ import info.cafferata.duski.audio.SlaapTimer
 import androidx.compose.ui.res.stringResource
 import info.cafferata.duski.R
 
-/** Kaart onderaan het mixer-scherm waarmee je een sleeptimer instelt. */
+/** Kaart op het mixer-scherm (direct onder "Voor jou") waarmee je een sleeptimer instelt. */
 @Composable
 fun SlaapTimerKaart(
     timer: SlaapTimer,
@@ -42,14 +45,21 @@ fun SlaapTimerKaart(
     val altijdAan = timer.isAltijdAan.value
 
     Column {
-        Text(stringResource(R.string.sleeptimer), fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
-        Spacer12()
-
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        // De screensaver-knop staat in de titelregel, zodat de rij eronder ook op
+        // smalle telefoons ruimte heeft voor 5 tijden + "Altijd aan" (duski#7).
+        Row(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(stringResource(R.string.sleeptimer), fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
             if (toontScreensaverKnop) {
                 ScreensaverKnop(onScreensaver)
             }
+        }
+        Spacer12()
 
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             if (resterend != null || altijdAan) {
                 Row(
                     modifier = Modifier
@@ -87,22 +97,20 @@ fun SlaapTimerKaart(
                         Text(stringResource(R.string.minuten_kort), fontSize = 10.sp)
                     }
                 }
-            }
-        }
 
-        // Eigen rij: naast de 5 tijdknoppen en de screensaver-knop past op smalle
-        // telefoons geen extra ronde knop meer.
-        if (resterend == null && !altijdAan) {
-            Spacer12()
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(Color(0xFF3A3A4A), RoundedCornerShape(50))
-                    .clickable { if (actieveOptieId != null) timer.startAltijdAan() }
-                    .padding(vertical = 12.dp),
-                horizontalArrangement = Arrangement.Center,
-            ) {
-                Text("∞  " + stringResource(R.string.altijd_aan), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                val altijdAanLabel = stringResource(R.string.altijd_aan)
+                Column(
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .rondeKnop()
+                        .background(Color(0xFFE53935), CircleShape)
+                        .clickable { if (actieveOptieId != null) timer.startAltijdAan() }
+                        .semantics { contentDescription = altijdAanLabel },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    Text("∞", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                }
             }
         }
     }
@@ -115,13 +123,13 @@ private fun Modifier.rondeKnop(): Modifier = this.widthIn(min = 44.dp, max = 60.
 private fun ScreensaverKnop(onClick: () -> Unit) {
     Column(
         modifier = Modifier
-            .rondeKnop()
+            .size(44.dp)
             .background(Color(0xFF6366F1).copy(alpha = 0.18f), CircleShape)
             .clickable(onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Text("🌙", fontSize = 22.sp)
+        Text("🌙", fontSize = 20.sp)
     }
 }
 

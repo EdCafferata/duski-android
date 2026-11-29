@@ -140,6 +140,17 @@ fun MixerScreen(
 
             item { VoorJouKaart(groep = leeftijdsGroep, mixer = mixer) }
 
+            // Direct onder "Voor jou" zodat je niet hoeft te scrollen (duski#7).
+            item {
+                SlaapTimerKaart(
+                    timer = slaapTimer,
+                    mixer = mixer,
+                    actieveOptieId = actieveOptieId,
+                    toontScreensaverKnop = actieveOptieId != null,
+                    onScreensaver = onScreensaver,
+                )
+            }
+
             items(GeluidCategorie.entries) { categorie ->
                 Column {
                     Text(stringResource(categorie.titelRes), fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
@@ -160,16 +171,7 @@ fun MixerScreen(
                 }
             }
 
-            item {
-                SlaapTimerKaart(
-                    timer = slaapTimer,
-                    mixer = mixer,
-                    actieveOptieId = actieveOptieId,
-                    toontScreensaverKnop = actieveOptieId != null,
-                    onScreensaver = onScreensaver,
-                )
-                Spacer(Modifier.height(24.dp))
-            }
+            item { Spacer(Modifier.height(12.dp)) }
         }
     }
     }
