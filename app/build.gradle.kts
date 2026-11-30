@@ -11,8 +11,8 @@ android {
         applicationId = "info.cafferata.duski"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.4"
+        versionCode = 9
+        versionName = "1.5"
     }
 
     signingConfigs {
@@ -70,4 +70,8 @@ dependencies {
     implementation("androidx.fragment:fragment:1.9.0")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
+
+    testImplementation("junit:junit:4.13.2")
+    // Echte org.json voor JVM-tests (android.jar bevat alleen stubs).
+    testImplementation("org.json:json:20250517")
 }

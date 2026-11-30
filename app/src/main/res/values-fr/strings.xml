@@ -79,7 +79,7 @@
     <string name="verlenging_jaar">L’abonnement est renouvelé automatiquement chaque année au prix de %1$s, sauf si vous l’annulez avant la fin de la période en cours dans Abonnements sur Google Play.</string>
     <string name="verlenging_maand">L’abonnement est renouvelé automatiquement chaque mois au prix de %1$s, sauf si vous l’annulez avant la fin de la période en cours dans Abonnements sur Google Play.</string>
     <string name="voor_wie">Pour qui est cet appareil ?</string>
-    <string name="voordeel_alle">Les 29 sons</string>
+    <string name="voordeel_alle">Les %1$d sons</string>
     <string name="voordeel_geen_account">Sans compte, sans publicité</string>
     <string name="voordeligst">Meilleure offre</string>
     <string name="wijzig">Modifier</string>
@@ -104,4 +104,9 @@
     <string name="voorjou_volwassene_uitleg">De la pluie et un léger grondement. L’un des sons de sommeil les plus choisis.</string>
     <string name="voorjou_oudere_titel">Clair de Lune et pluie douce</string>
     <string name="voorjou_oudere_uitleg">La musique classique lente aide beaucoup de seniors à mieux dormir.</string>
+    <string name="favorieten">Favoris</string>
+    <string name="zoek_geluiden">Rechercher parmi %1$d sons</string>
+    <string name="geen_geluiden">Aucun son trouvé</string>
+    <string name="favoriet_toevoegen">Ajouter aux favoris</string>
+    <string name="favoriet_verwijderen">Retirer des favoris</string>
 </resources>

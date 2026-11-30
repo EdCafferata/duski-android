@@ -6,7 +6,7 @@ import android.media.AudioTrack
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
-import info.cafferata.duski.model.GeluidCategorie
+import info.cafferata.duski.model.GeluidBibliotheek
 import info.cafferata.duski.model.GeluidOptie
 import info.cafferata.duski.model.VoorJouMix
 import kotlin.concurrent.thread
@@ -61,7 +61,7 @@ class GeluidsMixer {
     fun speelVoorJou(mix: VoorJouMix) {
         stopAlles()
         val lagen = mix.lagen.mapNotNull { (id, volume) ->
-            GeluidCategorie.optie(id)?.let { GeluidGeneratorFabriek.maak(it.type) to volume }
+            GeluidBibliotheek.optie(id)?.let { GeluidGeneratorFabriek.maak(it) to volume }
         }
         volumes[VoorJouMix.ID] = maximaalVolume
         start(VoorJouMix.ID, MixGenerator(lagen))
@@ -71,7 +71,7 @@ class GeluidsMixer {
         if (volumes[optie.id] == null) {
             volumes[optie.id] = min(0.7f, maximaalVolume)
         }
-        start(optie.id, GeluidGeneratorFabriek.maak(optie.type))
+        start(optie.id, GeluidGeneratorFabriek.maak(optie))
     }
 
     private fun start(id: String, generator: GeluidGenerator) {

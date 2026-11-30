@@ -71,7 +71,7 @@ fun PremiumScreen(abonnement: AbonnementManager, onSluiten: () -> Unit) {
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
         )
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("✓  " + stringResource(R.string.voordeel_alle), fontSize = 15.sp)
+            Text("✓  " + stringResource(R.string.voordeel_alle, info.cafferata.duski.model.GeluidBibliotheek.alleOpties.size), fontSize = 15.sp)
             Text("✓  " + stringResource(R.string.voordeel_geen_account), fontSize = 15.sp)
         }
 

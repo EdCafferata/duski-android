@@ -79,7 +79,7 @@
     <string name="verlenging_jaar">Het abonnement wordt automatisch elk jaar verlengd tegen %1$s, tenzij je het vóór het einde van de lopende periode opzegt via Abonnementen in Google Play.</string>
     <string name="verlenging_maand">Het abonnement wordt automatisch elke maand verlengd tegen %1$s, tenzij je het vóór het einde van de lopende periode opzegt via Abonnementen in Google Play.</string>
     <string name="voor_wie">Voor wie is dit toestel?</string>
-    <string name="voordeel_alle">Alle 29 geluiden</string>
+    <string name="voordeel_alle">Alle %1$d geluiden</string>
     <string name="voordeel_geen_account">Geen account, geen advertenties</string>
     <string name="voordeligst">Voordeligst</string>
     <string name="wijzig">Wijzig</string>
@@ -104,4 +104,9 @@
     <string name="voorjou_volwassene_uitleg">Regen met af en toe zacht gerommel. Een van de meest gekozen slaapgeluiden.</string>
     <string name="voorjou_oudere_titel">Clair de Lune en zachte regen</string>
     <string name="voorjou_oudere_uitleg">Langzame klassieke muziek helpt veel ouderen beter te slapen.</string>
+    <string name="favorieten">Favorieten</string>
+    <string name="zoek_geluiden">Zoek in %1$d geluiden</string>
+    <string name="geen_geluiden">Geen geluiden gevonden</string>
+    <string name="favoriet_toevoegen">Toevoegen aan favorieten</string>
+    <string name="favoriet_verwijderen">Verwijderen uit favorieten</string>
 </resources>

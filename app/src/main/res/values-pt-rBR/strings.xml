@@ -79,7 +79,7 @@
     <string name="verlenging_jaar">A assinatura é renovada automaticamente todo ano por %1$s, a menos que você a cancele antes do fim do período atual em Assinaturas no Google Play.</string>
     <string name="verlenging_maand">A assinatura é renovada automaticamente todo mês por %1$s, a menos que você a cancele antes do fim do período atual em Assinaturas no Google Play.</string>
     <string name="voor_wie">Para quem é este aparelho?</string>
-    <string name="voordeel_alle">Todos os 29 sons</string>
+    <string name="voordeel_alle">Todos os %1$d sons</string>
     <string name="voordeel_geen_account">Sem conta, sem anúncios</string>
     <string name="voordeligst">Melhor preço</string>
     <string name="wijzig">Alterar</string>
@@ -104,4 +104,9 @@
     <string name="voorjou_volwassene_uitleg">Chuva com trovões suaves ao longe. Um dos sons para dormir mais escolhidos.</string>
     <string name="voorjou_oudere_titel">Clair de Lune e chuva suave</string>
     <string name="voorjou_oudere_uitleg">Música clássica lenta ajuda muitos idosos a dormir melhor.</string>
+    <string name="favorieten">Favoritos</string>
+    <string name="zoek_geluiden">Buscar em %1$d sons</string>
+    <string name="geen_geluiden">Nenhum som encontrado</string>
+    <string name="favoriet_toevoegen">Adicionar aos favoritos</string>
+    <string name="favoriet_verwijderen">Remover dos favoritos</string>
 </resources>

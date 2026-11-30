@@ -79,7 +79,7 @@
     <string name="verlenging_jaar">The subscription renews automatically every year at %1$s unless you cancel before the end of the current period under Subscriptions in Google Play.</string>
     <string name="verlenging_maand">The subscription renews automatically every month at %1$s unless you cancel before the end of the current period under Subscriptions in Google Play.</string>
     <string name="voor_wie">Who is this device for?</string>
-    <string name="voordeel_alle">All 29 sounds</string>
+    <string name="voordeel_alle">All %1$d sounds</string>
     <string name="voordeel_geen_account">No account, no ads</string>
     <string name="voordeligst">Best value</string>
     <string name="wijzig">Change</string>
@@ -104,4 +104,9 @@
     <string name="voorjou_volwassene_uitleg">Rain with soft, distant rumbles. One of the most popular sleep sounds.</string>
     <string name="voorjou_oudere_titel">Clair de Lune and soft rain</string>
     <string name="voorjou_oudere_uitleg">Slow classical music helps many older adults sleep better.</string>
+    <string name="favorieten">Favourites</string>
+    <string name="zoek_geluiden">Search %1$d sounds</string>
+    <string name="geen_geluiden">No sounds found</string>
+    <string name="favoriet_toevoegen">Add to favourites</string>
+    <string name="favoriet_verwijderen">Remove from favourites</string>
 </resources>

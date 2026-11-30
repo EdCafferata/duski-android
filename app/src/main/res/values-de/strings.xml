@@ -79,7 +79,7 @@
     <string name="verlenging_jaar">Das Abo verlängert sich automatisch jedes Jahr zum Preis von %1$s, sofern du es nicht vor Ablauf des laufenden Zeitraums unter „Abos“ in Google Play kündigst.</string>
     <string name="verlenging_maand">Das Abo verlängert sich automatisch jeden Monat zum Preis von %1$s, sofern du es nicht vor Ablauf des laufenden Zeitraums unter „Abos“ in Google Play kündigst.</string>
     <string name="voor_wie">Für wen ist dieses Gerät?</string>
-    <string name="voordeel_alle">Alle 29 Klänge</string>
+    <string name="voordeel_alle">Alle %1$d Klänge</string>
     <string name="voordeel_geen_account">Kein Konto, keine Werbung</string>
     <string name="voordeligst">Bester Preis</string>
     <string name="wijzig">Ändern</string>
@@ -104,4 +104,9 @@
     <string name="voorjou_volwassene_uitleg">Regen mit leisem Grollen. Eines der beliebtesten Schlafgeräusche.</string>
     <string name="voorjou_oudere_titel">Clair de Lune und sanfter Regen</string>
     <string name="voorjou_oudere_uitleg">Langsame klassische Musik hilft vielen älteren Menschen, besser zu schlafen.</string>
+    <string name="favorieten">Favoriten</string>
+    <string name="zoek_geluiden">%1$d Klänge durchsuchen</string>
+    <string name="geen_geluiden">Keine Klänge gefunden</string>
+    <string name="favoriet_toevoegen">Zu Favoriten hinzufügen</string>
+    <string name="favoriet_verwijderen">Aus Favoriten entfernen</string>
 </resources>
