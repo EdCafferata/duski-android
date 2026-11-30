@@ -1,0 +1,5 @@
+Novidades da 1.5:
+• 499 sons em 12 fileiras, todos gerados ao vivo no seu aparelho: chuva, água, vento, natureza, fogo, casa, viagem, tons, música e misturas.
+• Busca por nome, em qualquer idioma.
+• Favoritos: toque e segure um som.
+• Timer logo abaixo de "Para você" e "Sempre ligado" como botão vermelho.
