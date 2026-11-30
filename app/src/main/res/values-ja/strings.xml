@@ -79,7 +79,7 @@
     <string name="verlenging_jaar">サブスクリプションは、現在の期間が終了する前にGoogle Playの「定期購入」で解約しない限り、毎年%1$sで自動更新されます。</string>
     <string name="verlenging_maand">サブスクリプションは、現在の期間が終了する前にGoogle Playの「定期購入」で解約しない限り、毎月%1$sで自動更新されます。</string>
     <string name="voor_wie">このデバイスは誰が使いますか？</string>
-    <string name="voordeel_alle">全29種類のサウンド</string>
+    <string name="voordeel_alle">全%1$d種類のサウンド</string>
     <string name="voordeel_geen_account">アカウント不要、広告なし</string>
     <string name="voordeligst">いちばんお得</string>
     <string name="wijzig">変更</string>
@@ -104,4 +104,9 @@
     <string name="voorjou_volwassene_uitleg">雨と遠くの穏やかな雷鳴。最も人気のある睡眠音のひとつ。</string>
     <string name="voorjou_oudere_titel">月の光と静かな雨</string>
     <string name="voorjou_oudere_uitleg">ゆったりしたクラシック音楽は、多くの高齢者の眠りを助けます。</string>
+    <string name="favorieten">お気に入り</string>
+    <string name="zoek_geluiden">%1$d種類の音から検索</string>
+    <string name="geen_geluiden">音が見つかりません</string>
+    <string name="favoriet_toevoegen">お気に入りに追加</string>
+    <string name="favoriet_verwijderen">お気に入りから削除</string>
 </resources>

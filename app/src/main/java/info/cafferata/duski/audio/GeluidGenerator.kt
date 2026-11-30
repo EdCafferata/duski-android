@@ -1,6 +1,6 @@
 package info.cafferata.duski.audio
 
-import info.cafferata.duski.model.GeluidType
+import info.cafferata.duski.model.GeluidOptie
 
 /**
  * Elke geluidslaag genereert zijn eigen audio sample-voor-sample — 100% zelf
@@ -10,33 +10,14 @@ interface GeluidGenerator {
     fun volgendeSample(sampleRate: Double): Float
 }
 
-/** Bouwt de juiste generator voor een gegeven geluidstype. */
+/** Bouwt de generator voor een geluid uit geluiden.json. */
 object GeluidGeneratorFabriek {
-    fun maak(type: GeluidType): GeluidGenerator = when (type) {
-        is GeluidType.Ruis -> RuisGenerator(type.kleur)
-        GeluidType.Regen -> RegenGenerator()
-        GeluidType.Golven -> GolvenGenerator()
-        GeluidType.Wind -> WindGenerator()
-        GeluidType.Vuur -> VuurGenerator()
-        GeluidType.Beek -> BeekGenerator()
-        GeluidType.Hartslag -> HartslagGenerator()
-        GeluidType.Baarmoeder -> BaarmoederGenerator()
-        GeluidType.Ademhaling -> AdemhalingGenerator()
-        GeluidType.Sussen -> SussenGenerator()
-        GeluidType.Fohn -> FohnGenerator()
-        GeluidType.Klankschaal -> KlankschaalGenerator()
-        GeluidType.Ventilator -> VentilatorGenerator()
-        GeluidType.Trein -> TreinGenerator()
-        GeluidType.Klok -> KlokGenerator()
-        GeluidType.Vliegtuigcabine -> VliegtuigcabineGenerator()
-        GeluidType.Autorijden -> AutorijdenGenerator()
-        GeluidType.BachPrelude -> BachPreludeGenerator()
-        GeluidType.BachAir -> BachAirGenerator()
-        GeluidType.Canon -> CanonGenerator()
-        GeluidType.Gymnopedie -> GymnopedieGenerator()
-        GeluidType.ClairDeLune -> ClairDeLuneGenerator()
-        GeluidType.Onweer -> OnweerGenerator()
-        GeluidType.Stofzuiger -> StofzuigerGenerator()
-        GeluidType.Speeldoos -> SpeeldoosGenerator()
+    fun maak(optie: GeluidOptie): GeluidGenerator = ReceptGenerator(optie.lagen, optie.norm, zaad(optie.id))
+
+    /** Vast "toeval" per geluid (FNV-1a over de id), gelijk aan iOS. */
+    fun zaad(id: String): Int {
+        var h = 0x811C9DC5.toInt()
+        for (b in id.toByteArray(Charsets.UTF_8)) h = (h xor (b.toInt() and 0xFF)) * 16777619
+        return h
     }
 }

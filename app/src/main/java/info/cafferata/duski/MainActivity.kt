@@ -1,5 +1,7 @@
 package info.cafferata.duski
 
+import info.cafferata.duski.model.GeluidBibliotheek
+
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
@@ -38,6 +40,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         GebruikersVoorkeuren.init(applicationContext)
+        GeluidBibliotheek.init(applicationContext)
 
         setContent {
             DuskiTheme {

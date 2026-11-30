@@ -15,6 +15,23 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -39,7 +56,8 @@ import androidx.compose.ui.unit.sp
 import info.cafferata.duski.audio.GeluidsMixer
 import info.cafferata.duski.audio.SlaapTimer
 import info.cafferata.duski.billing.AbonnementManager
-import info.cafferata.duski.model.GeluidCategorie
+import info.cafferata.duski.model.GeluidBibliotheek
+import info.cafferata.duski.model.Favorieten
 import info.cafferata.duski.model.GeluidOptie
 import info.cafferata.duski.model.LeeftijdsGroep
 import androidx.compose.ui.res.stringResource
@@ -59,7 +77,7 @@ import androidx.compose.ui.unit.Density
  * Hoofdscherm: kies losse geluidslagen en mix ze — zelfde interactiepatroon
  * als de meeste succesvolle slaap-apps (Noisli, BetterSleep).
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun MixerScreen(
     leeftijdsGroep: LeeftijdsGroep,
@@ -71,6 +89,13 @@ fun MixerScreen(
     onScreensaver: () -> Unit,
 ) {
     var toontVeiligheidsBanner by remember { mutableStateOf(true) }
+    val context = LocalContext.current
+    var zoekTekst by remember { mutableStateOf("") }
+    val favorieten = remember { mutableStateListOf<String>().apply { addAll(Favorieten.laad(context)) } }
+    fun schakelFavoriet(id: String) {
+        if (id in favorieten) favorieten.remove(id) else favorieten.add(0, id)
+        Favorieten.bewaar(context, favorieten.toList())
+    }
     val actieveOptieId = mixer.actieveOptieId.value
     val heeftPremium by abonnement.heeftPremium
 
@@ -82,7 +107,7 @@ fun MixerScreen(
     LaunchedEffect(heeftPremium, actieveOptieId) {
         if (heeftPremium || actieveOptieId == null) return@LaunchedEffect
         // De "Voor jou"-mix is altijd gratis en staat niet in de lijst, dus die speelt door.
-        val actieve = GeluidCategorie.optie(actieveOptieId)
+        val actieve = GeluidBibliotheek.optie(actieveOptieId)
         if (actieve?.isPremium == true) mixer.stopAlles()
     }
 
@@ -130,7 +155,39 @@ fun MixerScreen(
             verticalArrangement = Arrangement.spacedBy(28.dp),
         ) {
             item {
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(4.dp))
+                OutlinedTextField(
+                    value = zoekTekst,
+                    onValueChange = { zoekTekst = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    placeholder = { Text(stringResource(R.string.zoek_geluiden, GeluidBibliotheek.alleOpties.size)) },
+                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                    trailingIcon = {
+                        if (zoekTekst.isNotEmpty()) IconButton(onClick = { zoekTekst = "" }) { Icon(Icons.Default.Close, contentDescription = null) }
+                    },
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    shape = RoundedCornerShape(14.dp),
+                )
+            }
+
+            if (zoekTekst.isNotBlank()) {
+                item {
+                    val treffers = GeluidBibliotheek.zoek(zoekTekst)
+                    if (treffers.isEmpty()) {
+                        Text(stringResource(R.string.geen_geluiden), modifier = Modifier.fillMaxWidth().padding(top = 32.dp), textAlign = TextAlign.Center)
+                    } else {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            treffers.forEach { optie ->
+                                GeluidTegel(optie, mixer, optie.isPremium && !heeftPremium, optie.id in favorieten, onPremium) { schakelFavoriet(optie.id) }
+                            }
+                        }
+                    }
+                }
+                return@LazyColumn
+            }
+
+            item {
                 if (leeftijdsGroep == LeeftijdsGroep.BABY) {
                     AnimatedVisibility(visible = toontVeiligheidsBanner) {
                         VeiligheidsBanner(onVerlopen = { toontVeiligheidsBanner = false })
@@ -151,22 +208,21 @@ fun MixerScreen(
                 )
             }
 
-            items(GeluidCategorie.entries) { categorie ->
-                Column {
-                    Text(stringResource(categorie.titelRes), fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
-                    Spacer(Modifier.height(12.dp))
-                    Row(
-                        modifier = Modifier.horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        categorie.opties.forEach { optie ->
-                            GeluidTegel(
-                                optie = optie,
-                                mixer = mixer,
-                                vergrendeld = optie.isPremium && !heeftPremium,
-                                onVergrendeldTikken = onPremium,
-                            )
+            val favorieteOpties = favorieten.mapNotNull { GeluidBibliotheek.optie(it) }
+            if (favorieteOpties.isNotEmpty()) {
+                item(key = "favorieten") {
+                    GeluidRijWeergave("⭐️", stringResource(R.string.favorieten), favorieteOpties.size) {
+                        items(favorieteOpties, key = { "fav_" + it.id }) { optie ->
+                            GeluidTegel(optie, mixer, optie.isPremium && !heeftPremium, true, onPremium) { schakelFavoriet(optie.id) }
                         }
+                    }
+                }
+            }
+
+            items(GeluidBibliotheek.rijen, key = { it.id }) { rij ->
+                GeluidRijWeergave(rij.emoji, rij.titel, rij.opties.size) {
+                    items(rij.opties, key = { it.id }) { optie ->
+                        GeluidTegel(optie, mixer, optie.isPremium && !heeftPremium, optie.id in favorieten, onPremium) { schakelFavoriet(optie.id) }
                     }
                 }
             }
@@ -177,19 +233,36 @@ fun MixerScreen(
     }
 }
 
+@Composable
+private fun GeluidRijWeergave(emoji: String, titel: String, aantal: Int, inhoud: androidx.compose.foundation.lazy.LazyListScope.() -> Unit) {
+    Column {
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text("$emoji $titel", fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.width(6.dp))
+            Text("$aantal", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
+        }
+        Spacer(Modifier.height(12.dp))
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp), content = inhoud)
+    }
+}
+
 /**
  * Eén tegel voor een geluidslaag: aan/uit + volumeslider zodra actief.
  * Premium-geluiden tonen een slotje en openen de paywall in plaats van te spelen.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun GeluidTegel(
     optie: GeluidOptie,
     mixer: GeluidsMixer,
     vergrendeld: Boolean,
+    isFavoriet: Boolean,
     onVergrendeldTikken: () -> Unit,
+    onFavoriet: () -> Unit,
 ) {
     val actief = !vergrendeld && mixer.isActief(optie)
     val breedte = 104.dp
+    var menuOpen by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -199,13 +272,24 @@ private fun GeluidTegel(
                 else MaterialTheme.colorScheme.surface,
                 RoundedCornerShape(14.dp),
             )
-            .clickable { if (vergrendeld) onVergrendeldTikken() else mixer.schakel(optie) }
+            .combinedClickable(
+                onClick = { if (vergrendeld) onVergrendeldTikken() else mixer.schakel(optie) },
+                onLongClick = { menuOpen = true },
+            )
             .alpha(if (vergrendeld) 0.6f else 1f)
             .padding(horizontal = 4.dp, vertical = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(contentAlignment = Alignment.TopEnd) {
             Text(optie.emoji, fontSize = 24.sp)
+            if (isFavoriet) {
+                Icon(
+                    Icons.Default.Star,
+                    contentDescription = null,
+                    modifier = Modifier.size(10.dp).offset(x = (-30).dp, y = (-3).dp),
+                    tint = androidx.compose.ui.graphics.Color(0xFFFFC107),
+                )
+            }
             if (vergrendeld) {
                 Icon(
                     Icons.Default.Lock,
@@ -216,7 +300,15 @@ private fun GeluidTegel(
             }
         }
         Spacer(Modifier.height(4.dp))
-        Text(stringResource(optie.titelRes), fontSize = 11.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+        Text(optie.titel, fontSize = 11.sp, fontWeight = FontWeight.Medium, maxLines = 2, textAlign = TextAlign.Center,
+            lineHeight = 13.sp, modifier = Modifier.height(28.dp))
+        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(if (isFavoriet) R.string.favoriet_verwijderen else R.string.favoriet_toevoegen)) },
+                leadingIcon = { Icon(Icons.Default.Star, contentDescription = null) },
+                onClick = { menuOpen = false; onFavoriet() },
+            )
+        }
 
         if (actief) {
             val volume = mixer.volumes[optie.id] ?: 0.7f

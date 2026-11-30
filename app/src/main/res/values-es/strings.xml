@@ -79,7 +79,7 @@
     <string name="verlenging_jaar">La suscripción se renueva automáticamente cada año por %1$s, salvo que la canceles antes de que termine el periodo en curso en Suscripciones de Google Play.</string>
     <string name="verlenging_maand">La suscripción se renueva automáticamente cada mes por %1$s, salvo que la canceles antes de que termine el periodo en curso en Suscripciones de Google Play.</string>
     <string name="voor_wie">¿Para quién es este dispositivo?</string>
-    <string name="voordeel_alle">Los 29 sonidos</string>
+    <string name="voordeel_alle">Los %1$d sonidos</string>
     <string name="voordeel_geen_account">Sin cuenta, sin anuncios</string>
     <string name="voordeligst">Mejor precio</string>
     <string name="wijzig">Cambiar</string>
@@ -104,4 +104,9 @@
     <string name="voorjou_volwassene_uitleg">Lluvia con suaves truenos lejanos. Uno de los sonidos para dormir más elegidos.</string>
     <string name="voorjou_oudere_titel">Clair de Lune y lluvia suave</string>
     <string name="voorjou_oudere_uitleg">La música clásica lenta ayuda a muchas personas mayores a dormir mejor.</string>
+    <string name="favorieten">Favoritos</string>
+    <string name="zoek_geluiden">Buscar entre %1$d sonidos</string>
+    <string name="geen_geluiden">No se encontraron sonidos</string>
+    <string name="favoriet_toevoegen">Añadir a favoritos</string>
+    <string name="favoriet_verwijderen">Quitar de favoritos</string>
 </resources>
