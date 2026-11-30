@@ -1,0 +1,5 @@
+New in 1.5:
+• 499 sounds in 12 rows, all generated live on your device: rain, water, wind, nature, fire, home, travel, tones, music and mixes.
+• Search by name, in any language.
+• Favourites: press and hold a sound.
+• Sleep timer right below "For you" and "Always on" as a red button.
