@@ -2,7 +2,11 @@
 
 🔒 Laatste security check: 2026-12-05 21:01 CET
 
+[![Get it on Google Play](https://img.shields.io/badge/Google%20Play-live%20🟢-brightgreen)](https://play.google.com/store/apps/details?id=info.cafferata.duski)
+
 Android port of [Duski](https://github.com/EdCafferata/duski), a free sleep-sounds and white-noise app. All sounds are generated procedurally on-device — no recordings, no streaming, no licensing risk — same as the iOS app.
+
+🟢 **Live on Google Play** since 29 November 2026 (1.4): https://play.google.com/store/apps/details?id=info.cafferata.duski
 
 Native Kotlin + Jetpack Compose. The sound generators and safety/age logic are a 1:1 port of the iOS app's `AVAudioEngine`-based generators.
 
@@ -15,7 +19,7 @@ Native Kotlin + Jetpack Compose. The sound generators and safety/age logic are a
 - Screensaver picker with animated SwiftUI-equivalent Compose screensavers (including the sheep-counting one)
 - Subscription via Google Play Billing (`AbonnementManager.kt`) — the Android equivalent of the iOS app's StoreKit 2 flow, product loading + purchase + entitlement tracking wired up
 
-**Not yet verified end-to-end:** the Play Billing flow needs a real subscription product configured in a Google Play Console listing to test purchases live — no Play Console listing exists yet for this app (same blocker as the other Android ports' tip jars).
+The subscription (Google Play Billing) is live in the published Play Console listing.
 
 ## Requirements
 
