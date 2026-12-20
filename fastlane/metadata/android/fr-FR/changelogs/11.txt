@@ -1,0 +1,3 @@
+Nouveautés de la 1.6 :
+• Le premier son de chaque rangée est désormais gratuit : 12 sons gratuits, un par rangée.
+• Écoute d'abord : chaque son verrouillé a un bouton pour l'essayer pendant 30 secondes.

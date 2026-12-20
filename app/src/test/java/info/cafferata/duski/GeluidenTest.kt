@@ -22,7 +22,8 @@ class GeluidenTest {
         val alle = GeluidBibliotheek.alleOpties
         assertEquals(499, alle.size)
         assertEquals(alle.size, alle.map { it.id }.toSet().size)
-        assertEquals(setOf("wit", "regen", "hartslag", "klankschaal"), alle.filter { !it.isPremium }.map { it.id }.toSet())
+        // Precies het eerste geluid van elke rij is gratis.
+        assertEquals(GeluidBibliotheek.rijen.map { it.opties.first().id }.toSet(), alle.filter { !it.isPremium }.map { it.id }.toSet())
         assertEquals(12, GeluidBibliotheek.rijen.size)
         assertTrue(GeluidBibliotheek.zoek("rain").isNotEmpty())
     }

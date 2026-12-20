@@ -3,6 +3,9 @@ package info.cafferata.duski.audio
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -32,6 +35,14 @@ class GeluidsMixer {
 
     val volumes = mutableStateMapOf<String, Float>()
 
+    /** Voorproef van een vergrendeld geluid: speelt [VOORPROEF_MS] en stopt dan vanzelf. */
+    private val _voorproefId = mutableStateOf<String?>(null)
+    val voorproefId: State<String?> = _voorproefId
+    /** Eindtijd van de voorproef in [SystemClock.elapsedRealtime]-milliseconden. */
+    var voorproefEinde = 0L; private set
+    private val hoofdThread = Handler(Looper.getMainLooper())
+    private val stopVoorproef = Runnable { if (_voorproefId.value != null) stopAlles() }
+
     private var maximaalVolume = 1.0f
 
     fun stelMaximaalVolumeIn(waarde: Float) {
@@ -49,6 +60,7 @@ class GeluidsMixer {
 
     /** Slechts één geluid tegelijk actief: een nieuwe keuze stopt eerst de vorige. */
     fun schakel(optie: GeluidOptie) {
+        stopVoorproefTimer()
         if (isActief(optie)) {
             stopAlles()
         } else {
@@ -118,7 +130,25 @@ class GeluidsMixer {
         }
     }
 
+    /** Speelt een (premium-)geluid 30 seconden als voorproef; nog eens tikken stopt hem. */
+    fun schakelVoorproef(optie: GeluidOptie) {
+        if (_voorproefId.value == optie.id) {
+            stopAlles()
+            return
+        }
+        if (isActief(optie)) stopVoorproefTimer() else schakel(optie)
+        _voorproefId.value = optie.id
+        voorproefEinde = SystemClock.elapsedRealtime() + VOORPROEF_MS
+        hoofdThread.postDelayed(stopVoorproef, VOORPROEF_MS)
+    }
+
+    private fun stopVoorproefTimer() {
+        hoofdThread.removeCallbacks(stopVoorproef)
+        _voorproefId.value = null
+    }
+
     fun stopAlles() {
+        stopVoorproefTimer()
         moetStoppen = true
         afspeelThread?.join(200)
         afspeelThread = null
@@ -129,5 +159,9 @@ class GeluidsMixer {
         audioTrack = null
         actieveGenerator = null
         _actieveOptieId.value = null
+    }
+
+    companion object {
+        const val VOORPROEF_MS = 30_000L
     }
 }

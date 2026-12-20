@@ -109,4 +109,6 @@
     <string name="geen_geluiden">Aucun son trouvé</string>
     <string name="favoriet_toevoegen">Ajouter aux favoris</string>
     <string name="favoriet_verwijderen">Retirer des favoris</string>
+    <string name="voorproef_starten">Aperçu de 30 secondes</string>
+    <string name="voorproef_stoppen">Arrêter l’aperçu</string>
 </resources>

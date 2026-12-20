@@ -1,0 +1,3 @@
+Neu in 1.6:
+• Der erste Klang jeder Reihe ist jetzt kostenlos: 12 kostenlose Klänge, einer aus jeder Reihe.
+• Erst reinhören: Jeder gesperrte Klang hat eine Taste, um ihn 30 Sekunden lang auszuprobieren.

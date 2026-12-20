@@ -67,6 +67,12 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Stop
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import android.os.SystemClock
+import kotlinx.coroutines.delay
 import androidx.compose.material3.Icon
 import androidx.compose.ui.draw.alpha
 import androidx.compose.runtime.CompositionLocalProvider
@@ -107,8 +113,9 @@ fun MixerScreen(
     LaunchedEffect(heeftPremium, actieveOptieId) {
         if (heeftPremium || actieveOptieId == null) return@LaunchedEffect
         // De "Voor jou"-mix is altijd gratis en staat niet in de lijst, dus die speelt door.
+        // Een voorproef van 30 seconden mag ook zonder abonnement spelen.
         val actieve = GeluidBibliotheek.optie(actieveOptieId)
-        if (actieve?.isPremium == true) mixer.stopAlles()
+        if (actieve?.isPremium == true && mixer.voorproefId.value != actieveOptieId) mixer.stopAlles()
     }
 
     // 65+: standaard wat grotere letters (wie zelf al groter heeft ingesteld, houdt dat).
@@ -261,6 +268,7 @@ private fun GeluidTegel(
     onFavoriet: () -> Unit,
 ) {
     val actief = !vergrendeld && mixer.isActief(optie)
+    val voorproef = vergrendeld && mixer.voorproefId.value == optie.id
     val breedte = 104.dp
     var menuOpen by remember { mutableStateOf(false) }
 
@@ -268,7 +276,7 @@ private fun GeluidTegel(
         modifier = Modifier
             .width(breedte)
             .background(
-                if (actief) MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
+                if (actief || voorproef) MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
                 else MaterialTheme.colorScheme.surface,
                 RoundedCornerShape(14.dp),
             )
@@ -276,7 +284,7 @@ private fun GeluidTegel(
                 onClick = { if (vergrendeld) onVergrendeldTikken() else mixer.schakel(optie) },
                 onLongClick = { menuOpen = true },
             )
-            .alpha(if (vergrendeld) 0.6f else 1f)
+            .alpha(if (vergrendeld && !voorproef) 0.6f else 1f)
             .padding(horizontal = 4.dp, vertical = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -310,6 +318,10 @@ private fun GeluidTegel(
             )
         }
 
+        if (vergrendeld) {
+            VoorproefKnop(optie, mixer, voorproef)
+        }
+
         if (actief) {
             val volume = mixer.volumes[optie.id] ?: 0.7f
             Slider(
@@ -319,5 +331,39 @@ private fun GeluidTegel(
                 colors = SliderDefaults.colors(thumbColor = MaterialTheme.colorScheme.primary),
             )
         }
+    }
+}
+
+/** Knop onder een vergrendeld geluid: 30 seconden gratis luisteren, met aftellen. */
+@Composable
+private fun VoorproefKnop(optie: GeluidOptie, mixer: GeluidsMixer, speelt: Boolean) {
+    var resterend by remember { mutableStateOf(GeluidsMixer.VOORPROEF_MS / 1000) }
+    LaunchedEffect(speelt) {
+        while (speelt) {
+            resterend = ((mixer.voorproefEinde - SystemClock.elapsedRealtime() + 999) / 1000).coerceAtLeast(0)
+            delay(250)
+        }
+    }
+    val omschrijving = stringResource(if (speelt) R.string.voorproef_stoppen else R.string.voorproef_starten)
+    Row(
+        modifier = Modifier
+            .padding(top = 6.dp)
+            .background(MaterialTheme.colorScheme.primary.copy(alpha = if (speelt) 0.35f else 0.15f), RoundedCornerShape(50))
+            .clickable { mixer.schakelVoorproef(optie) }
+            .semantics { contentDescription = omschrijving }
+            .padding(horizontal = 10.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            if (speelt) Icons.Default.Stop else Icons.Default.PlayArrow,
+            contentDescription = null,
+            modifier = Modifier.size(12.dp),
+        )
+        Spacer(Modifier.width(3.dp))
+        Text(
+            "${if (speelt) resterend else GeluidsMixer.VOORPROEF_MS / 1000} s",
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+        )
     }
 }

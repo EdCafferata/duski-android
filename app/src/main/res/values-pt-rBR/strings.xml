@@ -109,4 +109,6 @@
     <string name="geen_geluiden">Nenhum som encontrado</string>
     <string name="favoriet_toevoegen">Adicionar aos favoritos</string>
     <string name="favoriet_verwijderen">Remover dos favoritos</string>
+    <string name="voorproef_starten">Prévia de 30 segundos</string>
+    <string name="voorproef_stoppen">Parar prévia</string>
 </resources>

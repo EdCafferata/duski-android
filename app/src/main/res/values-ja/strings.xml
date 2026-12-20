@@ -109,4 +109,6 @@
     <string name="geen_geluiden">音が見つかりません</string>
     <string name="favoriet_toevoegen">お気に入りに追加</string>
     <string name="favoriet_verwijderen">お気に入りから削除</string>
+    <string name="voorproef_starten">30秒の試聴</string>
+    <string name="voorproef_stoppen">試聴を停止</string>
 </resources>

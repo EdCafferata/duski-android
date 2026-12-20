@@ -5,8 +5,8 @@ import info.cafferata.duski.audio.LaagSpec
 import org.json.JSONObject
 
 /**
- * Eén losse, mixbare geluidslaag uit geluiden.json (#8). Gratis zijn witte ruis,
- * regen, hartslag en klankschaal (plus altijd de "Voor jou"-mix) — gelijk aan iOS.
+ * Eén losse, mixbare geluidslaag uit geluiden.json (#8). Gratis is het eerste geluid
+ * van elke rij (plus altijd de "Voor jou"-mix); gelijk aan iOS.
  */
 data class GeluidOptie(
     val id: String,
