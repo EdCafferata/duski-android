@@ -29,15 +29,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import info.cafferata.duski.R
 import info.cafferata.duski.model.GeluidCategorie
 import info.cafferata.duski.model.ScreensaverOptie
 import info.cafferata.duski.model.ScreensaverType
 import info.cafferata.duski.model.screensaverOpties
-import androidx.compose.ui.res.stringResource
-import info.cafferata.duski.R
 
 /**
  * Screensaver-kiezer: zelfde schermopbouw als het geluidsmixer-scherm

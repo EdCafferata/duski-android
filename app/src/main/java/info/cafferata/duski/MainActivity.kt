@@ -1,23 +1,19 @@
 package info.cafferata.duski
 
-import info.cafferata.duski.model.GeluidBibliotheek
-
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
-import androidx.core.content.ContextCompat
-import info.cafferata.duski.audio.AfspeelService
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -25,10 +21,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
+import info.cafferata.duski.audio.AfspeelService
 import info.cafferata.duski.audio.GeluidsMixer
 import info.cafferata.duski.audio.SlaapTimer
 import info.cafferata.duski.billing.AbonnementManager
 import info.cafferata.duski.model.GebruikersVoorkeuren
+import info.cafferata.duski.model.GeluidBibliotheek
 import info.cafferata.duski.model.LeeftijdsGroep
 import info.cafferata.duski.ui.MixerScreen
 import info.cafferata.duski.ui.OnboardingScreen

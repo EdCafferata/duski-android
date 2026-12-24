@@ -19,13 +19,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import info.cafferata.duski.R
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.sin
-import androidx.compose.ui.res.stringResource
-import info.cafferata.duski.R
 
 /**
  * Speelse screensaver: een schaap dat van rechts naar links loopt en over een

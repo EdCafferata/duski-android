@@ -22,12 +22,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import info.cafferata.duski.R
 import info.cafferata.duski.model.LeeftijdsGroep
-import androidx.compose.ui.res.stringResource
 
 /**
  * Eerste scherm: kies je leeftijdsgroep. Bepaalt content en veiligheidsgrenzen

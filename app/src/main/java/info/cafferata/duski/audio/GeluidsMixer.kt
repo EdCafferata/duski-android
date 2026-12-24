@@ -87,7 +87,6 @@ class GeluidsMixer {
     }
 
     private fun start(id: String, generator: GeluidGenerator) {
-
         val bufferSize = AudioTrack.getMinBufferSize(
             sampleRate,
             AudioFormat.CHANNEL_OUT_MONO,

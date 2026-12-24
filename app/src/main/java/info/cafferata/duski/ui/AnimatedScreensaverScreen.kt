@@ -21,14 +21,14 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import info.cafferata.duski.R
 import info.cafferata.duski.model.ScreensaverBeweging
 import info.cafferata.duski.model.ScreensaverConfig
 import kotlin.math.floor
 import kotlin.math.sin
-import androidx.compose.ui.res.stringResource
-import info.cafferata.duski.R
 
 /**
  * Herbruikbare screensaver-animatie: plaatst een aantal drijvende, vallende,

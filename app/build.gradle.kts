@@ -75,3 +75,18 @@ dependencies {
     // Echte org.json voor JVM-tests (android.jar bevat alleen stubs).
     testImplementation("org.json:json:20260814")
 }
+
+// Kotlin-lint als losse taak: `./gradlew :app:ktlint`. Regels staan in .editorconfig.
+val ktlint: Configuration by configurations.creating
+
+dependencies {
+    ktlint("com.pinterest.ktlint:ktlint-cli:1.8.0")
+}
+
+tasks.register<JavaExec>("ktlint") {
+    group = "verification"
+    description = "Controleert de Kotlin-code met ktlint."
+    classpath = ktlint
+    mainClass.set("com.pinterest.ktlint.Main")
+    args("src/**/*.kt")
+}

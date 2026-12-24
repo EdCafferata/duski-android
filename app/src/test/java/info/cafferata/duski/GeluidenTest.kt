@@ -2,14 +2,14 @@ package info.cafferata.duski
 
 import info.cafferata.duski.audio.GeluidGeneratorFabriek
 import info.cafferata.duski.model.GeluidBibliotheek
+import java.io.File
+import kotlin.math.abs
+import kotlin.math.sqrt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.BeforeClass
 import org.junit.Test
-import java.io.File
-import kotlin.math.abs
-import kotlin.math.sqrt
 
 class GeluidenTest {
     companion object {

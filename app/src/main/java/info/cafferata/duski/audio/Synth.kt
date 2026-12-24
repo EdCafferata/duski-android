@@ -1,7 +1,6 @@
 package info.cafferata.duski.audio
 
 import info.cafferata.duski.model.RuisKleur
-import org.json.JSONObject
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -11,6 +10,7 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.tanh
+import org.json.JSONObject
 
 // Duski-synthesemotor (#8): Kotlin-versie van Duski/Audio/Synth.swift (iOS).
 // Houd beide gelijk; geluiden.json (assets) is voor beide apps hetzelfde bestand.

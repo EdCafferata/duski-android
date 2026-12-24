@@ -11,7 +11,7 @@ enum class GeluidCategorie(@StringRes val titelRes: Int) {
     KLEURRUIS(R.string.categorie_kleurruis),
     NATUUR(R.string.categorie_natuur),
     LICHAAM(R.string.categorie_lichaam),
-    OVERIGE(R.string.categorie_overige);
+    OVERIGE(R.string.categorie_overige)
 }
 
 enum class RuisKleur { WIT, ROZE, BRUIN, GRIJS, BLAUW }
