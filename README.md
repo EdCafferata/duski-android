@@ -6,7 +6,7 @@
 
 Android port of [Duski](https://github.com/EdCafferata/duski), a free sleep-sounds and white-noise app. All sounds are generated procedurally on-device — no recordings, no streaming, no licensing risk — same as the iOS app.
 
-🟢 **Live on Google Play** since 29 November 2026 (now 1.5, versionCode 10 — a 499-sound library in 12 rows, with search and favourites): https://play.google.com/store/apps/details?id=info.cafferata.duski
+🟢 **Live on Google Play** since 29 November 2026 (now 1.6, versionCode 11 — 499 sounds in 12 rows, the first sound of every row free and a 30-second preview on every locked sound): https://play.google.com/store/apps/details?id=info.cafferata.duski
 
 Native Kotlin + Jetpack Compose. The sound generators and safety/age logic are a 1:1 port of the iOS app's `AVAudioEngine`-based generators.
 
