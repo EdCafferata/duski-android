@@ -1,10 +1,13 @@
 Duski helps you fall asleep with a mix of calming, screen-free sounds — no ads, no distractions, just what you need to drift off.
 
-FOR YOU
-At the top you'll find a ready-made mix for your age, always free: womb sounds and shushing for babies, music box lullabies for kids, brown noise for teens, a distant thunderstorm for adults and Clair de Lune with soft rain for 65+ (with larger text). One tap and it plays.
+PRIVATE BY DESIGN
+No account, no logging, no tracking and no ads. We collect no data at all. Your age group and favourites are saved on your phone, and we never see them. Duski doesn't ask for your location, microphone or contacts. Every sound is generated on your device, so it also works offline (even on old phones).
 
 CHOOSE YOUR SOUNDS
-Choose from 499 sounds: nature sounds like rain, a distant thunderstorm, ocean waves, wind, crackling fire and a flowing stream, or gentle white-noise sounds like a fan, a vacuum cleaner, a passing train or an airplane cabin. For babies and little ones, add a soothing heartbeat, a womb sound, a parent's shush or music box lullabies (Brahms' Lullaby and Twinkle Twinkle).
+Choose from 499 sounds in 12 rows: nature sounds like rain, a distant thunderstorm, ocean waves, wind, crackling fire and a flowing stream, or gentle white-noise sounds like a fan, a vacuum cleaner, a passing train or an airplane cabin. For babies and little ones, add a soothing heartbeat, a womb sound, a parent's shush or music box lullabies (Brahms' Lullaby and Twinkle Twinkle).
+
+FREE TO START
+The first sound of every row is free: 12 sounds, for as long as you like. Every other sound has a 30-second preview, so you can listen before you decide. Search by name and keep your favourites together.
 
 CLASSICAL MUSIC FOR SLEEP
 Drift off to beautifully generated classical pieces, including Bach's Prelude and Air, Pachelbel's Canon, Satie's Gymnopédie and Debussy's Clair de Lune — all rendered with Duski's own audio engine.
@@ -15,10 +18,7 @@ Set a sleep timer and Duski gently fades the sound out over the last moments, so
 SCREENSAVERS
 While the sound plays, choose a calm, animated screensaver — drifting stars, gentle snow, sheep to count and more — perfect for a nightstand or a child's room.
 
-SAFE FOR THE WHOLE FAMILY
-Duski adapts to who's listening: pick an age group from baby to older adult and Duski automatically limits the volume to a safe, comfortable level.
+BABY MODE
+Pick an age group from baby to older adult and Duski suggests sounds to match. In baby mode the volume has a fixed upper limit.
 
-NO ACCOUNT NEEDED
-Duski works fully offline with everything generated on your device — no account, no data collection, no ads.
-
-Try Duski free for 30 days, then continue with an affordable monthly subscription. Cancel any time.
+Want all 499 sounds? Premium is available per month or per year, and the first 30 days are free. Cancel any time.

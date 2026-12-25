@@ -1,10 +1,13 @@
 Duski vous aide à vous endormir grâce à des sons apaisants, sans écran : pas de pub, pas de distraction, juste ce qu’il faut pour sombrer dans le sommeil.
 
-POUR VOUS
-En haut, un mélange prêt à l’emploi adapté à votre âge, toujours gratuit : sons du ventre maternel et chut pour les bébés, berceuses de boîte à musique pour les enfants, bruit brun pour les ados, un orage lointain pour les adultes et Clair de Lune avec une pluie douce pour les 65 ans et plus (avec un texte plus grand). Un seul geste et c’est parti.
+VOTRE VIE PRIVÉE
+Pas de compte, pas de journalisation, pas de suivi et pas de pub. Nous ne collectons aucune donnée. Votre tranche d’âge et vos favoris sont enregistrés sur votre téléphone, et nous ne les voyons jamais. Duski ne demande ni votre position, ni votre micro, ni vos contacts. Chaque son est généré sur votre appareil et fonctionne donc aussi hors ligne (même sur les anciens téléphones).
 
 CHOISISSEZ VOS SONS
-499 sons au choix : sons de la nature comme la pluie, un orage lointain, les vagues, le vent, un feu qui crépite et un ruisseau, ou des bruits blancs doux comme un ventilateur, un aspirateur, un train qui passe ou une cabine d’avion. Pour les bébés et les tout-petits : un battement de cœur apaisant, les sons du ventre maternel, le chut d’un parent ou des berceuses de boîte à musique (la Berceuse de Brahms et Ah ! vous dirai-je, maman).
+499 sons au choix, répartis en 12 rangées : sons de la nature comme la pluie, un orage lointain, les vagues, le vent, un feu qui crépite et un ruisseau, ou des bruits blancs doux comme un ventilateur, un aspirateur, un train qui passe ou une cabine d’avion. Pour les bébés et les tout-petits : un battement de cœur apaisant, les sons du ventre maternel, le chut d’un parent ou des berceuses de boîte à musique (la Berceuse de Brahms et Ah ! vous dirai-je, maman).
+
+COMMENCEZ GRATUITEMENT
+Le premier son de chaque rangée est gratuit : 12 sons, aussi longtemps que vous le souhaitez. Tous les autres sons ont un aperçu de 30 secondes, pour écouter avant de choisir. Recherchez par nom et regroupez vos favoris.
 
 MUSIQUE CLASSIQUE POUR DORMIR
 Endormez-vous sur de magnifiques morceaux classiques générés, dont le Prélude et l’Air de Bach, le Canon de Pachelbel, la Gymnopédie de Satie et Clair de Lune de Debussy, tous rendus par le moteur audio de Duski.
@@ -15,10 +18,7 @@ Réglez un minuteur et Duski baisse doucement le son à la fin, pour qu’il ne 
 ÉCRANS DE VEILLE
 Pendant la lecture, choisissez un écran de veille animé et apaisant : étoiles, neige douce, moutons à compter et plus encore. Parfait sur une table de nuit ou dans une chambre d’enfant.
 
-SÛR POUR TOUTE LA FAMILLE
-Duski s’adapte à qui écoute : choisissez une tranche d’âge, du bébé au senior, et Duski limite automatiquement le volume à un niveau sûr et agréable.
+MODE BÉBÉ
+Choisissez une tranche d’âge, du bébé au senior, et Duski propose des sons adaptés. En mode bébé, le volume a une limite maximale fixe.
 
-AUCUN COMPTE NÉCESSAIRE
-Duski fonctionne entièrement hors ligne et tout est généré sur votre appareil : pas de compte, pas de collecte de données, pas de pub.
-
-Essayez Duski gratuitement pendant 30 jours, puis continuez avec un abonnement mensuel abordable. Résiliable à tout moment.
+Envie des 499 sons ? Premium est proposé au mois ou à l’année, et les 30 premiers jours sont gratuits. Résiliable à tout moment.
