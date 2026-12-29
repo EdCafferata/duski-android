@@ -14,7 +14,8 @@ Native Kotlin + Jetpack Compose. The sound generators and safety/age logic are a
 
 **Working:**
 - Onboarding — pick an age group (Baby/Kind/Tiener/Volwassene/Oudere); content and a safe volume limit adjust accordingly (Baby is hard-capped)
-- Sound picker across the same categories as iOS — Ruis (wit/roze/bruin/grijs/blauw), Natuur (regen, golven, wind, kampvuur, beek), Lichaam & baby (hartslag, baarmoeder, ademhaling, sussen, föhn), Overige (klankschaal, ventilator, trein, klok, vliegtuigcabine, autorijden, plus royalty-free classical arrangements — Bach, Pachelbel/Canon, Satie/Gymnopédie, Debussy/Clair de Lune); one sound active at a time, same as iOS
+- Sound picker with 499 sounds in 12 rows, the same list as iOS: noise, rain, water, wind & weather, nature & animals, fire, body & baby, home & appliances, travel, tones & meditation, music (own arrangements of public-domain pieces) and mixes; one sound active at a time
+- Search and favourites (long-press a tile), and a free "For you" mix that fits the chosen age group
 - Sleep timer with a gradual fade-out
 - Screensaver picker with animated SwiftUI-equivalent Compose screensavers (including the sheep-counting one)
 - Subscription via Google Play Billing (`AbonnementManager.kt`) — the Android equivalent of the iOS app's StoreKit 2 flow, product loading + purchase + entitlement tracking wired up
@@ -39,4 +40,4 @@ The debug APK lands at `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Licence
 
-GPL-3.0 — see [LICENSE](LICENSE), same as the iOS app.
+GPL-3.0 — see [LICENSE](LICENSE).
